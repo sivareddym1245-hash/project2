@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ultimate Birthday Vault</title>
+    <style>
+        /* Base page styling */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            transition: background 1s ease;
+        }
+
+        /* Container for all steps */
+        .vault-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+        }
+
+        /* Hide steps 2-6 and the gift by default */
+        #step2, #step3, #step4, #step5, #step6, #gift-container {
+            display: none;
+        }
+
+        h2 {
+            color: #4a4a4a;
+            margin-top: 0;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        input[type="text"], input[type="number"], input[type="password"] {
+            width: 80%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+        }
+        
+        input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:focus {
+            border-color: #4e4376;
+        }
+
+        button {
+            background-color: #4e4376;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+            width: 85%;
+        }
+
+        button:hover {
+            background-color: #2b5876;
+        }
+
+        .error-message {
+            color: #ff4d4d;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            height: 20px;
+        }
+
+        /* The Final Gift Styling */
+        .gift-reveal {
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .gift-reveal h1 {
+            color: #ff4d6d;
+            font-size: 2.2rem;
+            margin: 0 0 15px 0;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="vault-container">
+        
+        <div id="step1">
+            <h2>Level 1: Identification 🔍</h2>
+            <p>your beautiful name</p>
+            <input type="text" id="pass1" placeholder="Enter name...">
+            <br>
+            <button onclick="checkStep(1)">Verify Identity</button>
+            <div id="error1" class="error-message"></div>
+        </div>
+
+        <div id="step2">
+            <h2>Level 2: The Timeline ⏳</h2>
+            <p>Your First cry year</p>
+            <input type="number" id="pass2" placeholder="e.g. 1995">
+            <br>
+            <button onclick="checkStep(2)">Submit Year</button>
+            <div id="error2" class="error-message"></div>
+        </div>
+
+        <div id="step3">
+            <h2>Level 3: Personal Taste 🎨</h2>
+            <p>What is your favorite color?</p>
+            <p class="hint">Keep it to one word!</p>
+            <input type="text" id="pass3" placeholder="Enter color...">
+            <br>
+            <button onclick="checkStep(3)">Submit Color</button>
+            <div id="error3" class="error-message"></div>
+        </div>
+
+        <div id="step4">
+            <h2>Level 4: The Riddle 🧠</h2>
+            <p>I have keys but no doors. I have space but no rooms. You can enter, but you can't go outside. What am I?</p>
+            <input type="text" id="pass4" placeholder="Enter your answer...">
+            <br>
+            <button onclick="checkStep(4)">Solve Riddle</button>
+            <div id="error4" class="error-message"></div>
+        </div>
+
+        <div id="step5">
+            <h2>Level 5: Quick Math 🧮</h2>
+            <p>To prove you aren't a robot, what is 13 multiplied by 19?</p>
+            <input type="number" id="pass5" placeholder="Enter number...">
+            <br>
+            <button onclick="checkStep(5)">Calculate</button>
+            <div id="error5" class="error-message"></div>
+        </div>
+
+        <div id="step6">
+            <h2>Level 6: Final Boss 🐉</h2>
+            <p>You've made it to the final door. What is the magic word?</p>
+            <p class="hint">It's what we say when we ask for something nicely.</p>
+            <input type="password" id="pass6" placeholder="Enter the magic word...">
+            <br>
+            <button onclick="checkStep(6)">Unlock Vault</button>
+            <div id="error6" class="error-message"></div>
+        </div>
+
+        <div id="gift-container" class="gift-reveal">
+            <h1>Happy Birthday! 🎉🎂</h1>
+            <p>You successfully hacked all 6 levels of the vault! Wishing you the most amazing birthday ever. You deserve it!</p>
+            <h1>To my bestie, Lally  on your special day, I just want to say how grateful I am to have you in my life. You bring so much happiness and laughter, and I hope this year brings you all the love and success you deserve!</h1>
+            <div style="font-size: 50px;">🏆🎁🥳</div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- CUSTOMIZE YOUR 6 PASSWORDS HERE ---
+        // Write all text passwords in lowercase so they are easy to match!
+        const answers = {
+            1: "varsha",      // VIP Name
+            2: "2007",      // Birth Year
+            3: "purple",      // Favorite Color
+            4: "keyboard",  // Riddle answer
+            5: "247",        // Math answer
+            6: "lally"     // Magic word
+        };
+        // ---------------------------------------
+
+        function checkStep(stepNumber) {
+            // Get the user's input for the current step
+            let inputId = 'pass' + stepNumber;
+            let errorId = 'error' + stepNumber;
+            let currentStepId = 'step' + stepNumber;
+            
+            // Format input: lowercase and remove extra spaces
+            let userInput = document.getElementById(inputId).value.toLowerCase().trim();
+            let correctAnswer = answers[stepNumber];
+
+            if (userInput === correctAnswer) {
+                // Hide current step
+                document.getElementById(currentStepId).style.display = 'none';
+                
+                // If it's the last step (6), show the gift! Otherwise, show the next step.
+                if (stepNumber === 6) {
+                    document.body.style.background = "linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)";
+                    document.getElementById('gift-container').style.display = 'block';
+                } else {
+                    let nextStepId = 'step' + (stepNumber + 1);
+                    document.getElementById(nextStepId).style.display = 'block';
+                }
+            } else {
+                // Show error message
+                let errorMessages = [
+                    "Access Denied. Incorrect name.",
+                    "Access Denied. Incorrect year.",
+                    "Access Denied. That's not their favorite color.",
+                    "Access Denied. Think about computers...",
+                    "Access Denied. Check your math!",
+                    "Access Denied. Didn't your parents teach you manners?"
+                ];
+                document.getElementById(errorId).innerText = errorMessages[stepNumber - 1];
+            }
+        }
+    </script>
+
+</body>
+</html>
